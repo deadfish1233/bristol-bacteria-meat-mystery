@@ -1,0 +1,27 @@
+# macOS system files
+.DS_Store
+__MACOSX/
+
+# Python environment and cache
+.venv/
+__pycache__/
+*.pyc
+
+# R and RStudio local files
+.Rhistory
+.RData
+.Ruserdata
+.Rproj.user/
+
+# Local editor settings
+.vscode/
+
+# Original and processed course data
+/data/raw/
+/data/processed/
+
+# Local report drafts
+/report/
+
+# Credentials
+.env
