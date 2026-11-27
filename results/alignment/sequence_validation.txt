@@ -1,0 +1,28 @@
+Original sequences: 100
+Aligned sequences: 100
+Sequences checked: 100
+Sequences preserved: 100
+Mismatched sequences: 0
+Mismatched IDs: []
+Unique alignment lengths: {3923}
+Number of unique alignment lengths: 1
+Alignment length: 3923 bp
+Alignment length validation: PASSED
+----------------------------------------
+DNA Alignment Integrity Validation
+----------------------------------------
+Expected sequences: 100
+Original sequences: 100
+Aligned sequences: 100
+Unique original IDs: 100
+Unique aligned IDs: 100
+Missing IDs: 0
+Extra IDs: 0
+Sequences checked: 100
+Sequences preserved: 100
+Mismatched sequences: 0
+Mismatched IDs: []
+Unique alignment lengths: 1
+Alignment length: 3923 bp
+Overall validation: PASSED
+----------------------------------------
