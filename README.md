@@ -36,6 +36,7 @@ bash scripts/01_prepare_data.sh
 bash scripts/02_dna_alignment.sh
 python3 scripts/02_validate_alignment.py
 Rscript scripts/02_alignment_qc.R
+Rscript scripts/03_sequence_groups.R
 ```
 
 To save the R environment used for a new run:
@@ -52,6 +53,21 @@ Rscript -e 'library(ape); sessionInfo()' > docs/R_sessionInfo_latest.txt
 | `02_dna_alignment.sh` | Align the DNA using `mafft --auto --nuc --adjustdirectionaccurately --thread 2` and record strand changes. | `data/processed/alignment/dna_alignment_raw.fasta`, `dna_alignment.fasta` in the same directory, `results/alignment/mafft.log`, `results/alignment/reverse_complemented_ids.txt` |
 | `02_validate_alignment.py` | Check sample IDs, alignment width and preservation of the ungapped DNA for every record. | `results/alignment/sequence_validation.txt` |
 | `02_alignment_qc.R` | Summarise gaps by sample and alignment column, and count sites containing only A/C/G/T across all samples. | `results/alignment/alignment_qc.txt`, `results/alignment/gap_by_sample.csv` |
+
+### DNA sequence grouping in R
+
+`scripts/03_sequence_groups.R` requires `ape`, `cluster` and `ggplot2`.
+It reads `data/processed/alignment/dna_alignment.fasta` and calculates
+JC69 distances using sites with unambiguous bases in all samples.
+The Week 5 worksheet code was adapted to compare k = 2–10 using ten
+PCoA axes, 25 k-means starts per fit and random seed 123.
+
+The two report figures are `figures/01_pcoa_outlet.pdf` and
+`figures/02_pcoa_group.pdf`. Both use the same coordinates.
+`results/sequence_groups/` contains the distance matrix, silhouette
+scores, sample assignments, outlet-by-group counts, analysis summary
+and R session information. Use `sample_groups.csv` to identify the
+members of each group for representative selection.
 
 ## Methodological decisions
 
@@ -88,14 +104,3 @@ All 100 sample IDs and DNA sequences were preserved. The alignment had
 - `docs/R_sessionInfo.txt` records the original macOS R environment.
 - `AI_usage.md` records AI assistance with the project review.
 
-## Remaining assessment work
-
-Calculate pairwise DNA distances, produce the PCoA plot coloured by outlet,
-evaluate k-means solutions using silhouette analysis and produce the second
-PCoA plot coloured by sequence group. Select one representative per group,
-assess its ORFs in Python and translate the selected ORF.
-
-Use BLASTP to identify the predicted protein and choose four references per
-representative plus one outgroup for the full dataset. Align the proteins,
-estimate and root the tree, and interpret the taxonomic evidence together
-with the outlet distribution.

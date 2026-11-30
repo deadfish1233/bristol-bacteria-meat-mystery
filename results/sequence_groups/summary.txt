@@ -1,0 +1,5 @@
+Complete sites: 2889
+Sequence pairs: 4950
+Selected k: 5
+Mean silhouette: 0.8168
+First 10 axes: 95.94% of positive inertia
