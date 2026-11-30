@@ -11,173 +11,67 @@
 # Week 7 - Python for Beginners
 # Week 8 - Biopython and Sequence Analysis
 
-# Usage:
-# python scripts/02_validate_alignment.py
-# Run from the project root directory.
+"""Check the MAFFT alignment against the original outlet-labelled DNA."""
 
-# ============================================================
-
-# 1. Import required library
+from pathlib import Path
 from Bio import SeqIO
 
-# 2. Define input paths
-original_file = "data/processed/combined/all_sequences.fasta"
-aligned_file = "data/processed/alignment/dna_alignment.fasta"
+combined_file = Path("data/processed/combined/all_sequences.fasta")
+alignment_dir = Path("data/processed/alignment")
+log_dir = Path("results/alignment")
 
-# Define the expected number of sequences
-expected_sequences = 100
+# SeqIO.to_dict uses the FASTA ID as the key and rejects duplicate IDs.
+original = SeqIO.to_dict(SeqIO.parse(combined_file, "fasta"))
+raw = SeqIO.to_dict(
+    SeqIO.parse(alignment_dir / "dna_alignment_raw.fasta", "fasta")
+)
+aligned = SeqIO.to_dict(
+    SeqIO.parse(alignment_dir / "dna_alignment.fasta", "fasta")
+)
 
-# 3. Read FASTA records
+if len(original) != 100 or len(raw) != 100 or set(original) != set(aligned):
+    raise ValueError("Check the sample counts and IDs in the three FASTA files.")
 
-# Read the original DNA sequences
-original_records = list(SeqIO.parse(original_file, "fasta"))
+lengths = {len(record.seq) for record in aligned.values()}
+if len(lengths) != 1 or 0 in lengths:
+    raise ValueError("Aligned sequences must all have the same positive length.")
 
-# Read the aligned DNA sequences
-aligned_records = list(SeqIO.parse(aligned_file, "fasta"))
+alignment_length = next(iter(lengths))
+checked = set()
+reverse_count = 0
 
-# Display the number of records in each file
-print("Original sequences:", len(original_records))
-print("Aligned sequences:", len(aligned_records))
+for raw_id, record in raw.items():
+    sample_id = raw_id
+    reversed_strand = raw_id.startswith("_R_")
 
-# 4. Validate sequence identifiers
+    if reversed_strand:
+        sample_id = raw_id[3:]
+        reverse_count += 1
 
-# Extract sequence identifiers
-original_ids = []
-aligned_ids = []
+    if sample_id in checked or sample_id not in original:
+        raise ValueError(f"Unexpected or repeated sample: {sample_id}")
 
-for record in original_records:
-    original_ids.append(record.id)
+    expected = original[sample_id].seq.upper()
+    if reversed_strand:
+        expected = expected.reverse_complement()
 
-for record in aligned_records:
-    aligned_ids.append(record.id)
+    final_sequence = aligned[sample_id].seq.upper()
+    if record.seq.upper() != final_sequence:
+        raise ValueError(f"Raw and final alignments differ for {sample_id}.")
 
-# Count unique sequence identifiers
-unique_original_ids = len(set(original_ids))
-unique_aligned_ids = len(set(aligned_ids))
+    if final_sequence.replace("-", "") != expected:
+        raise ValueError(f"Ungapped DNA differs from the input for {sample_id}.")
 
-# Identify missing and extra sequence identifiers
-missing_ids = set(original_ids) - set(aligned_ids)
-extra_ids = set(aligned_ids) - set(original_ids)
+    checked.add(sample_id)
 
-# Check sequence counts
-if len(original_records) != expected_sequences or len(aligned_records) != expected_sequences:
-    print("ERROR: Unexpected number of sequences.")
-    raise SystemExit(1)
+summary = (
+    f"Original and aligned records: {len(original)} each\n"
+    f"Unique IDs matched and sequences preserved: {len(checked)}\n"
+    f"Reverse-complemented records: {reverse_count}\n"
+    f"Alignment columns: {alignment_length}\n"
+    "Overall validation: PASSED\n"
+)
 
-# Check for duplicate sequence identifiers
-if unique_original_ids != len(original_records) or unique_aligned_ids != len(aligned_records):
-    print("ERROR: Duplicate sequence identifiers detected.")
-    raise SystemExit(1)
-
-# Check that sequence identifiers match
-if len(missing_ids) != 0 or len(extra_ids) != 0:
-    print("ERROR: Sequence identifiers do not match.")
-    print("Missing IDs:", missing_ids)
-    print("Extra IDs:", extra_ids)
-    raise SystemExit(1)
-
-# 5. Build sequence dictionaries
-
-# Initialise empty dictionaries
-original = {}
-aligned = {}
-
-# Store original DNA sequences using sequence IDs as keys
-for record in original_records:
-    original[record.id] = str(record.seq)
-
-# Store aligned DNA sequences using sequence IDs as keys
-for record in aligned_records:
-    aligned[record.id] = str(record.seq)
-
-# 6. Compare nucleotide sequences
-
-matched = 0
-mismatched = []
-
-for seq_id in original:
-
-    original_seq = original[seq_id].upper()
-
-    aligned_seq = aligned[seq_id].replace("-", "").upper()
-
-    if original_seq == aligned_seq:
-        matched += 1
-    else:
-        mismatched.append(seq_id)
-
-print("Sequences checked:", len(original))
-print("Sequences preserved:", matched)
-print("Mismatched sequences:", len(mismatched))
-print("Mismatched IDs:", mismatched)
-
-# 7. Check aligned sequence lengths
-
-# Initialise an empty list to store alignment lengths
-aligned_lengths = []
-
-# Calculate the length of each aligned sequence
-for record in aligned_records:
-    aligned_lengths.append(len(record.seq))
-
-# Identify unique alignment lengths
-unique_lengths = set(aligned_lengths)
-
-# Display alignment length information
-print("Unique alignment lengths:", unique_lengths)
-print("Number of unique alignment lengths:", len(unique_lengths))
-
-# Validate alignment length consistency
-if len(unique_lengths) == 1 and aligned_lengths[0] > 0:
-    alignment_length = aligned_lengths[0]
-    print("Alignment length:", alignment_length, "bp")
-    print("Alignment length validation: PASSED")
-else:
-    print("Alignment length validation: FAILED")
-    raise SystemExit(1)
-
-# 8. Print validation summary
-
-print("----------------------------------------")
-print("DNA Alignment Integrity Validation")
-print("----------------------------------------")
-
-print("Expected sequences:", expected_sequences)
-print("Original sequences:", len(original_records))
-print("Aligned sequences:", len(aligned_records))
-
-print("Unique original IDs:", unique_original_ids)
-print("Unique aligned IDs:", unique_aligned_ids)
-
-print("Missing IDs:", len(missing_ids))
-print("Extra IDs:", len(extra_ids))
-
-print("Sequences checked:", len(original))
-print("Sequences preserved:", matched)
-print("Mismatched sequences:", len(mismatched))
-print("Mismatched IDs:", mismatched)
-
-print("Unique alignment lengths:", len(unique_lengths))
-print("Alignment length:", alignment_length, "bp")
-
-
-# 9. Overall validation
-
-if (len(original_records) == expected_sequences
-        and len(aligned_records) == expected_sequences
-        and unique_original_ids == expected_sequences
-        and unique_aligned_ids == expected_sequences
-        and len(missing_ids) == 0
-        and len(extra_ids) == 0
-        and matched == expected_sequences
-        and len(mismatched) == 0
-        and len(unique_lengths) == 1
-        and alignment_length > 0):
-
-    print("Overall validation: PASSED")
-
-else:
-    print("Overall validation: FAILED")
-    raise SystemExit(1)
-
-print("----------------------------------------")
+log_dir.mkdir(parents=True, exist_ok=True)
+(log_dir / "sequence_validation.txt").write_text(summary)
+print(summary, end="")

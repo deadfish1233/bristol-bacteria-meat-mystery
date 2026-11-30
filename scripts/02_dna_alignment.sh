@@ -1,106 +1,41 @@
 #!/bin/bash
+# Align the outlet-labelled DNA and retain MAFFT's record of strand changes.
 
-# Step 2.0 - DNA Multiple Sequence Alignment
+set -eu
 
-# Purpose: Align nucleotide sequences using MAFFT.
-
-# Course reference:
-# Week 1 - Bash Essentials
-# Week 2 - Bash Scripting
-# Week 3 - Multiple Sequence Alignment
-# Week 5 - Sequence Distance Analysis
-
-# Software: MAFFT
-
-# Usage:
-# bash scripts/02_dna_alignment.sh
-# Run from the project root directory.
-# ============================================================
-
-# 1. Define input and output files
-input_file="data/processed/combined/all_sequences.fasta"
-output_dir="data/processed/alignment"
-output_file="$output_dir/dna_alignment_raw.fasta"
-
+input="data/processed/combined/all_sequences.fasta"
+out_dir="data/processed/alignment"
 log_dir="results/alignment"
-log_file="$log_dir/mafft.log"
 
-# Check whether MAFFT is installed
-if ! command -v mafft > /dev/null
-then
-    echo "ERROR: MAFFT is not installed or available."
+mkdir -p "$out_dir" "$log_dir"
+work=$(mktemp -d "$out_dir/mafft.XXXXXX")
+trap 'rm -rf "$work"' EXIT
+
+if [ ! -s "$input" ] || [ "$(grep -c '^>' "$input")" -ne 100 ]; then
+    echo "Expected 100 records in $input. Run step 1 first." >&2
     exit 1
 fi
-
-# Create output directories
-mkdir -p "$output_dir" "$log_dir" || exit 1
-
-# 2. Check the input file
-if [ ! -s "$input_file" ]
-then
-    echo "ERROR: Input FASTA file is missing or empty."
-    exit 1
-fi
-
-# 3. Count and validate input sequences
-expected_sequences=100
-input_count=$(grep -c '^>' "$input_file")
-
-if [ "$input_count" -ne "$expected_sequences" ]
-then
-    echo "ERROR: Expected $expected_sequences sequences, but found $input_count."
-    exit 1
-fi
-
-echo "Input FASTA file validated."
-echo "Input sequences: $input_count"
-
-# 4. Perform multiple sequence alignment
-# Use MAFFT to align DNA sequences and adjust sequence orientation.
-echo "Starting DNA multiple sequence alignment..."
 
 if ! mafft --auto --nuc --adjustdirectionaccurately --thread 2 \
-    "$input_file" > "$output_file" 2> "$log_file"
-then
-    echo "ERROR: MAFFT alignment failed. Check $log_file."
+    "$input" > "$work/raw.fasta" 2> "$work/mafft.log"; then
+    cat "$work/mafft.log" >&2
     exit 1
 fi
 
-# 5. Check the output file and count aligned sequences
-if [ ! -s "$output_file" ]
-then
-    echo "ERROR: Alignment file is missing or empty."
+if [ "$(grep -c '^>' "$work/raw.fasta")" -ne 100 ]; then
+    echo "MAFFT output does not contain 100 records." >&2
     exit 1
 fi
 
-output_count=$(grep -c '^>' "$output_file")
+# MAFFT prefixes reversed records with _R_. Save those headers before
+# restoring the original sample IDs in the FASTA used by R.
+awk '/^>_R_/' "$work/raw.fasta" > "$work/reversed.txt"
+sed 's/^>_R_/>/' "$work/raw.fasta" > "$work/aligned.fasta"
 
-# 6. Validate sequence count and check orientation
-if [ "$input_count" -ne "$output_count" ]
-then
-    echo "ERROR: Sequence counts do not match."
-    exit 1
-fi
+mv "$work/raw.fasta" "$out_dir/dna_alignment_raw.fasta"
+mv "$work/aligned.fasta" "$out_dir/dna_alignment.fasta"
+mv "$work/reversed.txt" "$log_dir/reverse_complemented_ids.txt"
+mv "$work/mafft.log" "$log_dir/mafft.log"
 
-# Count reverse-complemented sequences
-reverse_count=$(grep -c '^>_R_' "$output_file")
-
-# Save reverse-complemented sequence identifiers
-grep '^>_R_' "$output_file" > "$log_dir/reverse_complemented_ids.txt"
-
-echo "Sequence count validated."
-
-# 7. Print the alignment summary
-echo "----------------------------------------"
-echo "DNA alignment completed."
-echo "MAFFT version:"
-mafft --version
-echo "Expected sequences: $expected_sequences"
-echo "Input sequences: $input_count"
-echo "Output sequences: $output_count"
-echo "Reverse-complemented sequences: $reverse_count"
-echo "Alignment file: $output_file"
-echo "Log file: $log_file"
-echo "Orientation record: $log_dir/reverse_complemented_ids.txt"
-echo "Sequence count validation: PASSED"
-echo "----------------------------------------"
+echo "Aligned sequences: 100"
+echo "Reverse-complemented records: $(wc -l < "$log_dir/reverse_complemented_ids.txt")"

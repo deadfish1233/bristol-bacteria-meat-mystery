@@ -1,0 +1,6 @@
+Run completed: 2026-11-30 20:26:15 GMT
+GNU bash, version 3.2.57(1)-release (arm64-apple-darwin24)
+v7.526 (2024/Apr/26)
+Python 3.9.6
+Biopython 1.85
+Rscript (R) version 4.6.1 (2026-06-24)

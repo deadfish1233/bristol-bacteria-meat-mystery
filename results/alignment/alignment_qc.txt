@@ -1,0 +1,11 @@
+Samples: 100
+Alignment columns: 3923
+Total gaps: 42067
+Overall gaps: 10.72%
+Missing values (NA): 0
+Gap-free columns: 2889
+Gapped columns: 1034
+Columns with at least 50% gaps: 420
+All-gap columns: 0
+Complete A/C/G/T columns: 2889
+Complete columns: 73.64%

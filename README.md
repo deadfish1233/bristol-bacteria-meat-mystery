@@ -1,56 +1,101 @@
 # Bristol Bacteria Meat Mystery
 
-## Project Overview
+This course project investigates bacterial DNA sequences from meat samples
+collected at eight fictional food outlets. The investigation asks how many
+sequence groups are present, which protein and bacterial taxa they represent,
+and how strongly the evidence links these groups to particular outlets.
 
-## Research Objectives
+Repository: https://github.com/deadfish1233/bristol-bacteria-meat-mystery
 
-## Repository Structure
+## Input and software
 
-## Input Data
+The course dataset contains 100 DNA FASTA files under
+`data/raw/sequences_by_outlet/`, organised into eight outlet folders.
+For a fresh Git checkout, see `docs/manual_steps.md` for the input layout.
 
-## Software and Dependencies
+The completed workflow uses Bash, MAFFT, Python 3 with Biopython, and R
+with ape. The original alignment was produced using MAFFT 7.526.
+The original macOS R session is recorded in `docs/R_sessionInfo.txt`.
 
-## Analysis Pipeline
-### Step 1 — Data Preparation
+## Run the analysis
 
-**Objective:** Organise bacterial DNA sequences into a single working directory while preserving their original identifiers and food outlet information.
+Open a terminal in the project root. With MAFFT and R available on the
+command path, install the Python and R dependencies:
 
-**Input:** 100 DNA FASTA files distributed across eight food outlet directories in `data/raw/sequences_by_outlet/`.
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python3 -m pip install -r requirements.txt
+Rscript -e 'if (!requireNamespace("ape", quietly = TRUE)) install.packages("ape", repos = "https://cloud.r-project.org")'
+```
 
-**Script:** `scripts/01_prepare_data.sh`
+Run the scripts in order:
 
-**Software:** Bash (macOS) version 3.2.57(1)-release (arm64-apple-darwin24).
+```bash
+bash scripts/01_prepare_data.sh
+bash scripts/02_dna_alignment.sh
+python3 scripts/02_validate_alignment.py
+Rscript scripts/02_alignment_qc.R
+```
 
-**Course reference:** Week 1 and Week 2 Bash practicals, particularly `catFASTA.sh`.
+To save the R environment used for a new run:
 
-**Method:** Nested loops were used to iterate through outlet directories and individual FASTA files. The `sed` command added the corresponding outlet name to each FASTA header while preserving the original sequence identifier and nucleotide sequence. Processed files were then combined using `cat`.
+```bash
+Rscript -e 'library(ape); sessionInfo()' > docs/R_sessionInfo_latest.txt
+```
 
-**Usage:** Run the following command from the project root directory:
+## Scripts and outputs
 
-`bash scripts/01_prepare_data.sh`
+| Script | Purpose | Main outputs |
+| --- | --- | --- |
+| `01_prepare_data.sh` | Add the outlet to each sample header and combine the 100 FASTA files in filename order. | `data/processed/combined/all_sequences.fasta`, `results/step1_summary.txt` |
+| `02_dna_alignment.sh` | Align the DNA using `mafft --auto --nuc --adjustdirectionaccurately --thread 2` and record strand changes. | `data/processed/alignment/dna_alignment_raw.fasta`, `dna_alignment.fasta` in the same directory, `results/alignment/mafft.log`, `results/alignment/reverse_complemented_ids.txt` |
+| `02_validate_alignment.py` | Check sample IDs, alignment width and preservation of the ungapped DNA for every record. | `results/alignment/sequence_validation.txt` |
+| `02_alignment_qc.R` | Summarise gaps by sample and alignment column, and count sites containing only A/C/G/T across all samples. | `results/alignment/alignment_qc.txt`, `results/alignment/gap_by_sample.csv` |
 
-**Outputs:**
-- `data/processed/` — 100 individual FASTA files with outlet-labelled headers.
-- `data/processed/combined/all_sequences.fasta` — Combined FASTA file containing all 100 DNA sequences.
+## Methodological decisions
 
-**Header format:** `>outlet_XX_seqXXX`
+The Week 1–2 Bash exercises provide the basis for the outlet loops, header
+editing and FASTA concatenation. Keeping the outlet in the identifier
+preserves sample provenance when sequences are combined.
 
-**Validation:** Input files were checked for valid header structure and non-empty sequences. Processed sequences were compared with their original nucleotide sequences to confirm that no sequence content had changed. Dataset counts and sequence identifiers were also checked.
+The project uses MAFFT for the multiple alignment introduced in Week 3.
+Automatic strategy selection and the strand check were retained from the
+original workflow. Keeping the raw alignment makes it possible to check
+which records MAFFT reversed.
 
-**Results:** All 100 sequences from eight food outlets were successfully processed. The combined FASTA file contained 100 sequence records with unique identifiers. The script completed with an exit status of 0.
+The Python validation follows the Week 7–8 record-based approach using
+Biopython. Comparing samples by ID allows the record order to vary.
+Removing alignment gaps before comparison checks whether the original
+bases were preserved. This check alone cannot establish that all alignment
+columns represent homologous positions.
 
-**Methodological rationale:** Bash was selected for efficient batch processing of FASTA files. Adding outlet identifiers preserves sample provenance, enabling subsequent comparisons between sequence clusters and food outlets. Separating raw and processed files protects the original dataset and improves reproducibility.
+The R quality checks use the aligned-DNA representation from Week 5. Gap
+counts describe missing alignment positions, while the complete-site count
+indicates how many positions could be compared across all samples under
+complete deletion.
 
-**Limitations:** The supplied sequences had already been quality-trimmed. Original per-base sequencing quality scores were not available in the FASTA files.
+## Results to date
 
-**Next step:** DNA sequence alignment, pairwise distance calculation and clustering in R.
+All 100 sample IDs and DNA sequences were preserved. The alignment had
+3,923 columns, with 2,889 complete A/C/G/T columns (73.64%). Gaps occupied
+42,067 of the 392,300 cells (10.72%). No sequences were reverse-complemented.
 
-## Reproduction Instructions
+## Project records
 
-## Manual Analysis Steps
+- `docs/analysis_log.md` records the completed stages, results and checks.
+- `docs/manual_steps.md` records the input layout and manual decisions.
+- `docs/R_sessionInfo.txt` records the original macOS R environment.
+- `AI_usage.md` records AI assistance with the project review.
 
-## Methodological Reflection
+## Remaining assessment work
 
-## References and Acknowledgements
+Calculate pairwise DNA distances, produce the PCoA plot coloured by outlet,
+evaluate k-means solutions using silhouette analysis and produce the second
+PCoA plot coloured by sequence group. Select one representative per group,
+assess its ORFs in Python and translate the selected ORF.
 
-## AI Usage
+Use BLASTP to identify the predicted protein and choose four references per
+representative plus one outgroup for the full dataset. Align the proteins,
+estimate and root the tree, and interpret the taxonomic evidence together
+with the outlet distribution.

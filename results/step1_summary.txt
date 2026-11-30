@@ -1,30 +1,9 @@
-Starting FASTA data preparation...
-----------------------------------------
-Processing outlet_01
-outlet_01: 15 sequences processed.
-Processing outlet_02
-outlet_02: 15 sequences processed.
-Processing outlet_03
-outlet_03: 12 sequences processed.
-Processing outlet_04
-outlet_04: 8 sequences processed.
-Processing outlet_05
-outlet_05: 15 sequences processed.
-Processing outlet_06
-outlet_06: 11 sequences processed.
-Processing outlet_07
-outlet_07: 12 sequences processed.
-Processing outlet_08
-outlet_08: 12 sequences processed.
-----------------------------------------
-Validating the complete dataset...
-Dataset counts and sequence identifiers validated.
-----------------------------------------
-FASTA data preparation completed successfully.
-Food outlets: 8
-Input sequences: 100
-Output FASTA files:      100
-Unique sequence identifiers:      100
-Combined FASTA sequences: 100
-Combined FASTA file: data/processed/combined/all_sequences.fasta
-----------------------------------------
+outlet_01: 15
+outlet_02: 15
+outlet_03: 12
+outlet_04: 8
+outlet_05: 15
+outlet_06: 11
+outlet_07: 12
+outlet_08: 12
+Outlets: 8 | records: 100 | unique IDs: 100
