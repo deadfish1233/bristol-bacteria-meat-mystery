@@ -50,7 +50,7 @@ The script completed successfully without reported errors. An additional header 
 Perform DNA multiple sequence alignment, followed by pairwise distance calculation, PCoA and clustering in R.
 
 ## Step 2
-## 30 November 2026 — DNA alignment and quality checks
+## 27 November 2026 — DNA alignment and quality checks
 
 ### Input and sample tracking
 
@@ -117,8 +117,42 @@ For the latest local rerun, consult `docs/R_sessionInfo_latest.txt` and
 `results/alignment/run_environment.txt`. The current run's validation and
 QC summaries are in `results/alignment/`.
 
-### Next analysis
+## 30 November 2026 — From sequence groups to predicted proteins
 
-Use the Week 5 R worksheet to calculate pairwise distances and justify the
-distance model and treatment of gaps. Then perform PCoA, compare k-means
-solutions using silhouette widths, and examine group membership by outlet.
+### Grouping and representative selection
+
+The Week 5 analysis used JC69 distances calculated on 2,889 complete
+sites. Five groups were retained because k = 5 had the highest mean
+silhouette (0.8168) among k = 2–10. Within each group, the representative
+was the observed sequence with the lowest mean JC69 distance to the other
+members. The five unaligned DNA records were extracted from the combined
+FASTA for translation.
+
+### ORF comparison and selection
+
+The Week 8 reading-frame exercise was extended to both strands. For
+each of the six frames, the translation was split at stop codons and
+the longest uninterrupted stretch was recorded. Bacterial genetic code
+11 was used. All five representatives had a unique frame that spanned
+the full input, started with a recognised initiation codon and ended
+with a terminal stop without an internal stop.
+
+| Group | Sample | Frame | Start | Stop | Protein (aa) | Longest alternative stretch (aa) |
+| --- | --- | --- | --- | --- | ---: | ---: |
+| G1 | outlet_05_seq074 | +1 | TTG | TGA | 1162 | 401 |
+| G2 | outlet_02_seq053 | +1 | TTG | TGA | 1187 | 655 |
+| G3 | outlet_05_seq033 | +1 | GTG | TGA | 1168 | 712 |
+| G4 | outlet_08_seq092 | +1 | GTG | TAA | 1204 | 89 |
+| G5 | outlet_02_seq077 | +1 | TTG | TAA | 1183 | 156 |
+
+The selected translations used `cds=True`, which represents the
+initiating residue as methionine and omits the terminal stop.
+The sequence evidence supports these reading-frame choices. Protein
+function and taxonomic identity require comparison with reference proteins.
+
+Commands:
+- `python3 scripts/04_select_representatives.py`
+- `python3 scripts/05_predict_orfs.py`
+
+Outputs: `results/representatives/` and `results/orfs/`.
+Next stage: BLASTP and reference sequence selection.

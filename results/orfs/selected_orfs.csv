@@ -1,0 +1,6 @@
+group,sample_id,frame,cds_nt_including_stop,start_codon,stop_codon,protein_aa
+G1,outlet_05_seq074,+1,3489,TTG,TGA,1162
+G2,outlet_02_seq053,+1,3564,TTG,TGA,1187
+G3,outlet_05_seq033,+1,3507,GTG,TGA,1168
+G4,outlet_08_seq092,+1,3615,GTG,TAA,1204
+G5,outlet_02_seq077,+1,3552,TTG,TAA,1183
