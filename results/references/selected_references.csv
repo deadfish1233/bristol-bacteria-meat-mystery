@@ -1,0 +1,22 @@
+group,accession,scientific_name,query_cover,percent_identity,e_value,subject_length_aa,rid,source,download_date
+G1,Q82DQ5.2,Streptomyces avermitilis MA-4680 = NBRC 14893,100%,75.47,0.0,1161,H7DF865H016,G1_swissprot_descriptions.csv,2026-12-05
+G1,Q9L0L0.1,Streptomyces coelicolor A3(2),100%,75.21,0.0,1161,H7DF865H016,G1_swissprot_descriptions.csv,2026-12-05
+G1,A0LRL3.1,Acidothermus cellulolyticus 11B,100%,74.89,0.0,1169,H7DF865H016,G1_swissprot_descriptions.csv,2026-12-05
+G1,A8LC64.1,Parafrankia sp. EAN1pec,99%,75.17,0.0,1141,H7DF865H016,G1_swissprot_descriptions.csv,2026-12-05
+G2,Q8G514.1,Bifidobacterium longum NCC2705,100%,99.92,0.0,1187,H7DCAFUV014,G2_swissprot_descriptions.csv,2026-12-05
+G2,B7GUG7.1,Bifidobacterium longum subsp. infantis ATCC 15697 = JCM 1222 = DSM 20088,100%,99.41,0.0,1187,H7DCAFUV014,G2_swissprot_descriptions.csv,2026-12-05
+G2,A1A317.2,Bifidobacterium adolescentis ATCC 15703,100%,92.65,0.0,1186,H7DCAFUV014,G2_swissprot_descriptions.csv,2026-12-05
+G2,A1SEK1.1,Nocardioides sp. JS614,97%,67.16,0.0,1166,H7DCAFUV014,G2_swissprot_descriptions.csv,2026-12-05
+G3,A1R8V4.1,Paenarthrobacter aurescens TC1,100%,82.55,0.0,1173,H7D2MDZK014,G3_swissprot_descriptions.csv,2026-12-05
+G3,A0JZ93.1,Arthrobacter sp. FB24,100%,82.15,0.0,1171,H7D2MDZK014,G3_swissprot_descriptions.csv,2026-12-05
+G3,A9WSY0.1,Renibacterium salmoninarum ATCC 33209,100%,81.37,0.0,1175,H7D2MDZK014,G3_swissprot_descriptions.csv,2026-12-05
+G3,A6W5T0.1,Kineococcus radiotolerans SRS30216 = ATCC BAA-149,100%,75.15,0.0,1171,H7D2MDZK014,G3_swissprot_descriptions.csv,2026-12-05
+G4,Q88XZ3.2,Lactiplantibacillus plantarum WCFS1,100%,99.75,0.0,1201,H7BWTETV014,G4_swissprot_descriptions.csv,2026-12-05
+G4,Q03PU9.1,Levilactobacillus brevis ATCC 367,100%,87.25,0.0,1203,H7BWTETV014,G4_swissprot_descriptions.csv,2026-12-05
+G4,Q03EA9.1,Pediococcus pentosaceus ATCC 25745,99%,86.59,0.0,1202,H7BWTETV014,G4_swissprot_descriptions.csv,2026-12-05
+G4,Q38UQ2.1,Latilactobacillus sakei subsp. sakei 23K,99%,85.86,0.0,1197,H7BWTETV014,G4_swissprot_descriptions.csv,2026-12-05
+G5,A6QEJ4.1,Staphylococcus aureus subsp. aureus str. Newman,100%,100.00,0.0,1183,H7BZEW6M016,G5_swissprot_descriptions.csv,2026-12-05
+G5,Q5HRL0.1,Staphylococcus epidermidis RP62A,100%,97.13,0.0,1183,H7BZEW6M016,G5_swissprot_descriptions.csv,2026-12-05
+G5,B9DKV0.1,Staphylococcus carnosus subsp. carnosus TM300,100%,92.39,0.0,1183,H7BZEW6M016,G5_swissprot_descriptions.csv,2026-12-05
+G5,B9E8Q5.1,Macrococcoides caseolyticum JCSC5402,100%,88.20,0.0,1180,H7BZEW6M016,G5_swissprot_descriptions.csv,2026-12-05
+outgroup,P0A8V2.1,Escherichia coli K-12,,,,,,NCBI Protein,2026-12-05

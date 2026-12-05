@@ -37,6 +37,8 @@ bash scripts/02_dna_alignment.sh
 python3 scripts/02_validate_alignment.py
 Rscript scripts/02_alignment_qc.R
 Rscript scripts/03_sequence_groups.R
+python3 scripts/04_select_representatives.py
+python3 scripts/05_predict_orfs.py
 ```
 
 To save the R environment used for a new run:
@@ -68,6 +70,30 @@ The two report figures are `figures/01_pcoa_outlet.pdf` and
 scores, sample assignments, outlet-by-group counts, analysis summary
 and R session information. Use `sample_groups.csv` to identify the
 members of each group for representative selection.
+
+### Representative sequence selection
+
+`scripts/04_select_representatives.py` uses the group assignments and
+JC69 distance matrix from `results/sequence_groups/`. Within each group,
+it selects the observed sample with the lowest mean distance to the other
+group members. Full unaligned DNA is retrieved from the combined FASTA.
+The candidate ranking, selection table and five representative sequences
+are saved under `results/representatives/`.
+
+### ORF prediction and translation
+
+`scripts/05_predict_orfs.py` reads `representatives.csv` and
+`representatives_dna.fasta` from `results/representatives/`. Following
+the Week 8 practical, it translates reading frames and compares the
+longest uninterrupted amino-acid stretches. Both strands are examined
+using bacterial genetic code 11.
+
+For these five representatives, a full-length candidate was accepted
+when it had a recognised start codon, a terminal stop and no internal
+stop. `results/orfs/frame_comparison.csv` records the six-frame comparison.
+`results/orfs/selected_orfs.csv` records the selected frame and protein
+length for each sample. The next stage uses
+`results/orfs/predicted_proteins.fasta` as the BLASTP query file.
 
 ## Methodological decisions
 
@@ -104,3 +130,7 @@ All 100 sample IDs and DNA sequences were preserved. The alignment had
 - `docs/R_sessionInfo.txt` records the original macOS R environment.
 - `AI_usage.md` records AI assistance with the project review.
 
+Run `python3 scripts/prepare_reference_proteins.py` from the project root
+to retrieve the selected NCBI proteins and create
+`results/references/proteins_for_alignment.fasta`. This step needs an
+internet connection and the five BLASTP descriptions CSV files.
