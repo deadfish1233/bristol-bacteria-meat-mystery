@@ -156,3 +156,24 @@ Commands:
 
 Outputs: `results/representatives/` and `results/orfs/`.
 Next stage: BLASTP and reference sequence selection.
+
+## RpoB protein alignment (2026-12-05)
+
+Input: `results/references/proteins_for_alignment.fasta`
+
+Command: `mafft --amino --auto --thread 2`
+
+Output: `results/protein_alignment/rpob_aligned.fasta`
+
+Validation: `python3 scripts/06_check_protein_alignment.py`
+
+```text
+v7.526 (2024/Apr/26)
+Input proteins: 26
+Aligned proteins: 26
+Alignment columns: 1581
+Columns with no gaps: 1042
+Gap cells: 10280
+Gap percentage: 25.01%
+All input IDs and ungapped amino acid sequences were preserved.
+```

@@ -1,0 +1,7 @@
+Input proteins: 26
+Aligned proteins: 26
+Alignment columns: 1581
+Columns with no gaps: 1042
+Gap cells: 10280
+Gap percentage: 25.01%
+All input IDs and ungapped amino acid sequences were preserved.
