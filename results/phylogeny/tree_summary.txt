@@ -1,0 +1,7 @@
+Tips: 26
+Alignment columns: 1581
+Columns used: 1042
+Method: neighbour joining on amino-acid p-distances
+Outgroup: outgroup_P0A8V2.1
+Negative branch lengths: 0
+Branch support was not estimated.

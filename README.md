@@ -39,7 +39,16 @@ Rscript scripts/02_alignment_qc.R
 Rscript scripts/03_sequence_groups.R
 python3 scripts/04_select_representatives.py
 python3 scripts/05_predict_orfs.py
+python3 scripts/prepare_reference_proteins.py
+bash scripts/06_align_proteins.sh
+python3 scripts/06_check_protein_alignment.py
+Rscript scripts/07_rpob_tree.R
 ```
+Before running `prepare_reference_proteins.py`, place the five BLASTP
+Swiss-Prot descriptions tables in `results/blastp/raw/`. The final R
+script writes the rooted Newick tree to `results/phylogeny/rpob_rooted.nwk`
+and Figure 3 to `figures/03_rpob_tree.pdf`.
+
 
 To save the R environment used for a new run:
 

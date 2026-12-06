@@ -177,3 +177,21 @@ Gap cells: 10280
 Gap percentage: 25.01%
 All input IDs and ungapped amino acid sequences were preserved.
 ```
+
+## RpoB phylogeny (2026-12-06)
+
+Command: `Rscript scripts/07_rpob_tree.R`
+
+All sequence pairs were compared over the same alignment columns.
+Only columns containing a standard amino acid in every sequence were retained.
+
+```
+Tips: 26
+Alignment columns: 1581
+Columns used: 1042
+Method: neighbour joining on amino-acid p-distances
+Outgroup: outgroup_P0A8V2.1
+Negative branch lengths: 0
+Branch support was not estimated.
+
+```
