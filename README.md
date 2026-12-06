@@ -126,12 +126,6 @@ counts describe missing alignment positions, while the complete-site count
 indicates how many positions could be compared across all samples under
 complete deletion.
 
-## Results to date
-
-All 100 sample IDs and DNA sequences were preserved. The alignment had
-3,923 columns, with 2,889 complete A/C/G/T columns (73.64%). Gaps occupied
-42,067 of the 392,300 cells (10.72%). No sequences were reverse-complemented.
-
 ## Project records
 
 - `docs/analysis_log.md` records the completed stages, results and checks.
