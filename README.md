@@ -53,7 +53,7 @@ and Figure 3 to `figures/03_rpob_tree.pdf`.
 To save the R environment used for a new run:
 
 ```bash
-Rscript -e 'library(ape); sessionInfo()' > docs/R_sessionInfo_latest.txt
+Rscript -e 'pkgs <- c("ape", "cluster", "ggplot2"); missing <- setdiff(pkgs, rownames(installed.packages())); if (length(missing)) install.packages(missing, repos = "https://cloud.r-project.org")'
 ```
 
 ## Scripts and outputs
@@ -137,6 +137,7 @@ All 100 sample IDs and DNA sequences were preserved. The alignment had
 - `docs/analysis_log.md` records the completed stages, results and checks.
 - `docs/manual_steps.md` records the input layout and manual decisions.
 - `docs/R_sessionInfo.txt` records the original macOS R environment.
+- `docs/results_interpretation.md` links the RpoB results to the outlet counts and records the limits of source attribution.
 - `AI_usage.md` records AI assistance with the project review.
 
 Run `python3 scripts/prepare_reference_proteins.py` from the project root
